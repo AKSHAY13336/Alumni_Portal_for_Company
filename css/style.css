@@ -1,0 +1,203 @@
+/* -------- GLOBAL -------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #4158D0, #C850C0 46%, #FFCC70 100%);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+}
+
+/* -------- GLASS CARD -------- */
+.card, .info-card, .create-post-card, .post {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -1px;
+}
+
+/* -------- INPUTS -------- */
+input, textarea {
+  width: 100%;
+  padding: 14px 18px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 2px solid #f0f0f0;
+  background: #fdfdfd;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #667eea;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+/* -------- BUTTONS -------- */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 12px;
+  border: none;
+  background: #1a1a1a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: #f0f0f0;
+  color: #333;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+/* -------- FEED LAYOUT -------- */
+.feed-container {
+  width: 90%;
+  max-width: 700px;
+  margin-bottom: 50px;
+}
+
+.post {
+  max-width: 100%;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+.post img {
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+.navbar {
+  width: 100%;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(15px);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+/* Specific Social Button Styles */
+.google-btn {
+  background: #ffffff !important;
+  color: #333 !important;
+  border: 1px solid #ddd !important;
+  transition: 0.3s;
+}
+
+.google-btn:hover {
+  background: #f1f1f1 !important;
+}
+
+.social-btn {
+  background: #0077b5 !important; /* LinkedIn Blue */
+  color: white !important;
+}
+
+.secondary-btn {
+  background: #f0f2f5 !important;
+  color: #555 !important;
+  font-size: 12px !important;
+  padding: 0 10px !important;
+  border: 1px solid #ddd !important;
+}
+
+.secondary-btn:hover {
+  background: #e4e6e9 !important;
+}
+
+/* Container for grouping inputs and buttons */
+.input-group-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.input-container {
+  margin-bottom: 5px;
+}
+
+/* This ensures the ion-icons sit nicely inside the inputs */
+ion-icon {
+  font-size: 18px;
+}
+
+/* Hover effect for social buttons to make them feel "clickable" */
+.google-btn:hover, .social-btn:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+}
+
+
+/* Engagement Buttons */
+.action-btn {
+    background: transparent !important;
+    color: #555 !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.action-btn:hover {
+    background: #f0f2f5 !important;
+    transform: none !important;
+}
+
+.action-btn ion-icon {
+    font-size: 20px;
+}
+
+.action-btn span {
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+.action-btn ion-icon[name="heart"] {
+    color: #e74c3c;
+    animation: simplePulse 0.3s ease-out;
+}
+
+@keyframes simplePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}

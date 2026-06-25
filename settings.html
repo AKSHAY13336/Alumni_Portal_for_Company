@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Alumni Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body style="display: block;">
+
+<nav class="navbar">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <a href="profile.html" style="color: #1a1a1a; font-size: 24px; display: flex; align-items: center;">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </a>
+    <h3 style="color: #1a1a1a; font-weight: 800;">Settings</h3>
+  </div>
+</nav>
+
+<div class="feed-container" style="margin: 100px auto;">
+  
+  <div class="card" style="max-width: 100%; margin-bottom: 20px;">
+    <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+        <ion-icon name="lock-closed-outline" style="color: #667eea;"></ion-icon> Security
+    </h3>
+    
+    <div class="input-group">
+        <label style="font-size: 13px; color: #666;">Change Password</label>
+        <input type="password" id="oldPass" placeholder="Current Password">
+        <input type="password" id="newPass" placeholder="New Password">
+        <button onclick="updatePassword()" style="background: #1a1a1a; margin-top: 10px;">Update Password</button>
+    </div>
+  </div>
+
+  <div class="card" style="max-width: 100%; margin-bottom: 20px;">
+    <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+        <ion-icon name="eye-outline" style="color: #667eea;"></ion-icon> Privacy
+    </h3>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+        <span>Show email to others</span>
+        <input type="checkbox" checked style="width: 20px; height: 20px; margin: 0;">
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+        <span>Public Profile</span>
+        <input type="checkbox" checked style="width: 20px; height: 20px; margin: 0;">
+    </div>
+  </div>
+
+  <div class="card" style="max-width: 100%; border: 1px solid #ffcfcf; background: #fffcfc;">
+    <h3 style="margin-bottom: 10px; color: #e74c3c; display: flex; align-items: center; gap: 10px;">
+        <ion-icon name="warning-outline"></ion-icon> Danger Zone
+    </h3>
+    <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Once you delete your account, there is no going back. All your posts will be removed.</p>
+    <button onclick="deleteAccount()" style="background: #e74c3c; width: auto; padding: 10px 20px;">Delete Account</button>
+  </div>
+
+</div>
+
+<script src="js/script.js"></script>
+<script>
+    function updatePassword() {
+        const oldP = document.getElementById('oldPass').value;
+        const newP = document.getElementById('newPass').value;
+        const currentUser = localStorage.getItem("loggedInUser");
+        
+        let users = JSON.parse(localStorage.getItem("alumni_users")) || [];
+        let userIdx = users.findIndex(u => u.username === currentUser);
+
+        if (users[userIdx].password === oldP) {
+            users[userIdx].password = newP;
+            localStorage.setItem("alumni_users", JSON.stringify(users));
+            alert("Password updated successfully!");
+            location.reload();
+        } else {
+            alert("Current password incorrect.");
+        }
+    }
+
+    function deleteAccount() {
+        if (confirm("Are you absolutely sure? This will delete all your data.")) {
+            const currentUser = localStorage.getItem("loggedInUser");
+            
+            // Remove user from users list
+            let users = JSON.parse(localStorage.getItem("alumni_users")) || [];
+            users = users.filter(u => u.username !== currentUser);
+            localStorage.setItem("alumni_users", JSON.stringify(users));
+
+            // Remove user's posts
+            let posts = JSON.parse(localStorage.getItem("alumni_posts")) || [];
+            posts = posts.filter(p => p.author !== currentUser);
+            localStorage.setItem("alumni_posts", JSON.stringify(posts));
+
+            // Logout
+            localStorage.removeItem("loggedInUser");
+            window.location.href = "index.html";
+        }
+    }
+</script>
+</body>
+</html>

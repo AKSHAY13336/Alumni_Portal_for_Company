@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Share an Update</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="card" style="max-width: 500px;">
+  <h2 style="text-align: left;">Create Post</h2>
+  <p style="color: #666; margin-bottom: 20px;">Share memories or job opportunities with your network.</p>
+
+  <textarea id="postText" rows="5" placeholder="What's on your mind?" style="resize: none;"></textarea>
+
+  <div class="image-upload" style="margin: 15px 0;">
+    <label for="imageInput" class="upload-label" style="display: flex; align-items: center; gap: 10px; justify-content: center; border: 2px dashed #667eea; background: #f8f9ff; color: #667eea;">
+      📷 Click to upload an image
+    </label>
+    <input type="file" id="imageInput" accept="image/*">
+    <img id="preview" style="max-height: 250px; object-fit: cover; border: 1px solid #ddd;">
+  </div>
+
+  <button onclick="submitPost()">Publish Post</button>
+  <p style="text-align:center; margin-top: 15px;"><a href="feed.html" style="color: #888;">Cancel</a></p>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

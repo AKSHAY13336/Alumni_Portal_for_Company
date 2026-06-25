@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Alumni Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+
+<div class="card" style="max-width: 450px; margin: 40px 0;">
+  <h2>Create Account</h2>
+  <p style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Join your professional alumni network</p>
+
+  <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <button class="google-btn" style="margin-top:0; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <ion-icon name="logo-google"></ion-icon> Google
+    </button>
+    <button class="social-btn" style="margin-top:0; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <ion-icon name="logo-linkedin"></ion-icon> LinkedIn
+    </button>
+  </div>
+
+  <div style="display: flex; align-items: center; margin: 20px 0;">
+    <hr style="flex:1; border:0; border-top:1px solid #eee;">
+    <span style="padding: 0 10px; color: #aaa; font-size: 12px;">OR REGISTER WITH EMAIL</span>
+    <hr style="flex:1; border:0; border-top:1px solid #eee;">
+  </div>
+
+  <input type="text" id="regUsername" placeholder="Username">
+  
+  <div style="display: flex; gap: 8px;">
+    <input type="email" id="regEmail" placeholder="Email Address">
+    <button onclick="sendEmailOTP()" class="secondary-btn" style="width: 130px; margin-top: 10px;">Get OTP</button>
+  </div>
+  <input type="text" id="regEmailOtp" placeholder="Enter Email OTP">
+
+  <div style="display: flex; gap: 10px;">
+    <input type="password" id="regPassword" placeholder="Password">
+    <input type="password" id="regConfirmPassword" placeholder="Confirm">
+  </div>
+
+  <div style="display: flex; gap: 8px;">
+    <input type="text" id="regPhone" placeholder="Phone Number">
+    <button onclick="sendPhoneOTP()" class="secondary-btn" style="width: 130px; margin-top: 10px;">Get OTP</button>
+  </div>
+  <input type="text" id="regPhoneOtp" placeholder="Enter Phone OTP">
+
+  <button onclick="register()" style="margin-top: 25px; background: linear-gradient(135deg, #667eea, #764ba2); font-weight: bold;">
+    Verify & Register
+  </button>
+
+  <p style="text-align:center; margin-top:20px; font-size: 14px; color: #666;">
+    Already have an account? <a href="index.html" style="color: #764ba2;">Login here</a>
+  </p>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

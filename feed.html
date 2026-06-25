@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Community Feed | Alumni Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body style="display: block;"> <nav class="navbar">
+  <div style="display: flex; align-items: center; gap: 20px;">
+      <a href="profile.html" style="color: #1a1a1a; font-size: 24px; display: flex; align-items: center;">
+          <ion-icon name="person-circle-outline"></ion-icon>
+      </a>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div style="background: white; width: 35px; height: 35px; border-radius: 8px;"></div>
+    <h3 style="color: #1a1a1a; font-weight: 800;">AlumniNet</h3>
+  </div>
+  <a class="logout" href="logout.html"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+</nav>
+
+<div class="feed-container" style="margin: 100px auto;">
+  <div class="info-card" style="max-width: 100%; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h3>Hello, <span id="userName" style="color: #667eea;">User</span>! 👋</h3>
+        <p style="color: #666; font-size: 14px;">Computer Science Department • Class of 2024</p>
+    </div>
+    <a href="post.html" class="create-post-btn" style="text-decoration: none; padding: 12px 24px; font-weight: bold; background: #1a1a1a; color: white; border-radius: 12px;">
+        <ion-icon name="add-circle-outline"></ion-icon> Create Post
+    </a>
+  </div>
+
+  <div id="feedContainer">
+      </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

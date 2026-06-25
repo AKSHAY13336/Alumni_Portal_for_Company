@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Alumni Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body style="display: block;">
+
+<nav class="navbar">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <a href="feed.html" style="color: #1a1a1a; font-size: 24px; display: flex; align-items: center;">
+      <ion-icon name="home-outline"></ion-icon>
+    </a>
+    <h3 style="color: #1a1a1a; font-weight: 800;">My Profile</h3>
+  </div>
+  
+  
+  <div style="font-size: 24px; color: #1a1a1a; cursor: pointer;">
+  <a href="settings.html" style="color: inherit;"><ion-icon name="settings-outline"></ion-icon></a>
+</div>
+</nav>
+
+<div class="feed-container" style="margin: 100px auto;">
+  
+  <div class="card" style="max-width: 100%; text-align: center; padding: 40px 20px;">
+    <div style="position: relative; display: inline-block;">
+        <img id="profilePic" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" 
+             style="width: 120px; height: 120px; border-radius: 50%; border: 4px solid #667eea; object-fit: cover; background: #f0f0f0;">
+        
+        <label for="pfpUpload" style="position: absolute; bottom: 5px; right: 5px; background: #667eea; color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+            <ion-icon name="camera"></ion-icon>
+        </label>
+        <input type="file" id="pfpUpload" hidden accept="image/*">
+    </div>
+
+    <h2 id="dispUsername" style="margin-top: 15px; margin-bottom: 5px; color: #1a1a1a;">Username</h2>
+    <p id="dispEmail" style="color: #666; font-size: 14px; margin-bottom: 25px;">email@example.com</p>
+    
+    <div style="display: flex; justify-content: center; gap: 30px; border-top: 1px solid #eee; padding-top: 25px;">
+        <div style="text-align: center;">
+            <h4 id="postCount" style="color: #1a1a1a; font-size: 20px;">0</h4>
+            <p style="color: #888; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Posts</p>
+        </div>
+        <div style="text-align: center;">
+            <h4 id="totalLikesDisp" style="color: #e74c3c; font-size: 20px;">0</h4>
+            <p style="color: #888; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Total Likes</p>
+        </div>
+        <div style="text-align: center;">
+            <h4 id="totalCommentsDisp" style="color: #667eea; font-size: 20px;">0</h4>
+            <p style="color: #888; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Comments</p>
+        </div>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; margin: 40px 0 20px;">
+    <h3 style="color: white; margin-right: 15px; font-weight: 600;">Your Activity</h3>
+    <hr style="flex: 1; opacity: 0.3;">
+  </div>
+
+  <div id="myPostsContainer">
+      </div>
+</div>
+
+<script src="js/script.js"></script>
+
+<script>
+    // PROFILE PAGE LOGIC
+    window.onload = () => {
+        const currentUser = localStorage.getItem("loggedInUser");
+        
+        // Security check: Redirect if not logged in
+        if (!currentUser) {
+            window.location.href = "index.html";
+            return;
+        }
+
+        // Get Data from LocalStorage
+        const users = JSON.parse(localStorage.getItem("alumni_users")) || [];
+        const userData = users.find(u => u.username === currentUser);
+        const posts = JSON.parse(localStorage.getItem("alumni_posts")) || [];
+        
+        // Filter: Only show posts by this user
+        const myPosts = posts.filter(p => p.author === currentUser);
+
+        // Calculate Totals for the Dashboard
+        let totalLikes = 0;
+        let totalComments = 0;
+
+        myPosts.forEach(p => {
+            if (p.likedBy) totalLikes += p.likedBy.length;
+            if (p.comments) totalComments += p.comments.length;
+        });
+
+        // Update UI Text
+        document.getElementById("dispUsername").innerText = currentUser;
+        document.getElementById("dispEmail").innerText = userData ? userData.email : "Official Alumni Member";
+        
+        // Update Stats Counters
+        document.getElementById("postCount").innerText = myPosts.length;
+        document.getElementById("totalLikesDisp").innerText = totalLikes;
+        document.getElementById("totalCommentsDisp").innerText = totalComments;
+
+        // Render Activity Feed
+        const container = document.getElementById("myPostsContainer");
+        if (myPosts.length === 0) {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 50px; color: white; background: rgba(255,255,255,0.1); border-radius: 20px;">
+                    <ion-icon name="images-outline" style="font-size: 40px; margin-bottom: 10px;"></ion-icon>
+                    <p>You haven't shared any posts yet.</p>
+                </div>`;
+        } else {
+            container.innerHTML = myPosts.map(p => `
+                <div class="post">
+                    <div style="display:flex; justify-content: space-between; align-items: flex-start;">
+                        <strong>${p.author}</strong>
+                        <small style="color: #888;">${p.time}</small>
+                    </div>
+                    <p style="margin: 15px 0; line-height: 1.6;">${p.text}</p>
+                    ${p.image ? `<img src="${p.image}" style="width:100%; border-radius:12px; margin-bottom: 10px;">` : ""}
+                    
+                    <div style="margin-top:15px; padding-top:12px; border-top:1px solid #f0f0f0; display:flex; gap:20px; color:#555; font-size:13px; font-weight: 600;">
+                        <span style="display:flex; align-items:center; gap:5px;">
+                            <ion-icon name="heart" style="color:#e74c3c; font-size: 18px;"></ion-icon> 
+                            ${p.likedBy ? p.likedBy.length : 0} Likes
+                        </span>
+                        <span style="display:flex; align-items:center; gap:5px;">
+                            <ion-icon name="chatbubble" style="color:#667eea; font-size: 18px;"></ion-icon> 
+                            ${p.comments ? p.comments.length : 0} Comments
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+    };
+
+    // Profile Picture Preview Logic
+    document.getElementById("pfpUpload").onchange = function(e) {
+        const reader = new FileReader();
+        reader.onload = (res) => {
+            document.getElementById("profilePic").src = res.target.result;
+            // Optionally: save image to localStorage for persistence
+        };
+        reader.readAsDataURL(e.target.files[0]);
+    };
+</script>
+
+</body>
+</html>

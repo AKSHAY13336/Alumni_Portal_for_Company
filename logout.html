@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logged Out</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="card" style="text-align: center;">
+  <div style="font-size: 50px; margin-bottom: 10px;">👋</div>
+  <h2>Successfully Logged Out</h2>
+  <p style="color: #666; margin-bottom: 25px;">Thank you for visiting your alumni portal.</p>
+  <a href="index.html" class="create-post-btn" style="display: block; background: #1a1a1a; color: white;">Login Again</a>
+</div>
+
+<script>
+    // Clear the session on logout
+    localStorage.removeItem("loggedInUser");
+</script>
+</body>
+</html>
